@@ -24,9 +24,15 @@ export function Contests({ stats }: { stats: LeetCodeStats }) {
         <Tile label={stats.badge ? `${stats.badge} rating` : "rating"}>
           <CountUp value={stats.rating} />
         </Tile>
-        <Tile label={`of ${stats.totalParticipants.toLocaleString("en-US")}`}>
-          #<CountUp value={stats.globalRank} />
-        </Tile>
+        {stats.solved ? (
+          <Tile label="problems solved">
+            <CountUp value={stats.solved.easy + stats.solved.medium + stats.solved.hard} />
+          </Tile>
+        ) : (
+          <Tile label={`of ${stats.totalParticipants.toLocaleString("en-US")}`}>
+            #<CountUp value={stats.globalRank} />
+          </Tile>
+        )}
         <Tile label="worldwide">Top {stats.topPercentage}%</Tile>
       </m.div>
 
