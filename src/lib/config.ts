@@ -93,36 +93,15 @@ export const projects: Project[] = [
     slug: "placed",
     title: "Placed",
     status: "shipped",
-    summary: "Placement prep with a mock interviewer that talks back.",
+    summary: "Placement prep and coding contests for Somaiya students.",
     body: [
-      "Placement season, shrunk to fit in your pocket. Grind 925 quiz questions, work through the LeetCode problems 38 companies actually ask, get your resume scored out of 100, then sit a mock interview where you answer out loud and it pushes back.",
-      "Pure SwiftUI with zero third-party packages, down to a liquid-wave effect written as a Metal shader, talking to a FastAPI backend. The interview climbs or drops a five-level difficulty ladder based on how you answered.",
+      "Placement prep for the students of one college. Sign in with a Somaiya Google account, pick a target company, then work through its most-asked DSA problems, take quizzes that adapt to how you do in each subject, and sit coding contests that run your code against hidden tests.",
+      "One Flutter codebase for Windows, Linux, macOS and phones, talking to a FastAPI backend. Contest submissions are judged by a self-hosted Judge0, and the whole thing runs on a PC in the college.",
     ],
-    tech: ["SwiftUI", "Metal", "FastAPI", "Groq", "Whisper"],
+    tech: ["Flutter", "FastAPI", "Judge0", "Riverpod"],
     logo: "/logos/placed.png",
-    platforms: "iPhone · iPad · Mac",
+    platforms: "Windows · Linux · macOS · mobile",
     repo: "https://github.com/gxlactuss/PPIP",
-    video: { src: "/videos/placed-showcase.mp4", poster: "/videos/placed-showcase.jpg" },
-    screenshots: [
-      "/screenshots/placed/01-home.jpg",
-      "/screenshots/placed/02-home-target.jpg",
-      "/screenshots/placed/03-session.jpg",
-      "/screenshots/placed/04-picker.jpg",
-      "/screenshots/placed/05-style.jpg",
-      "/screenshots/placed/06-common.jpg",
-      "/screenshots/placed/07-common-detail.jpg",
-      "/screenshots/placed/08-transcript.jpg",
-      "/screenshots/placed/09-transcript-rubric.jpg",
-      "/screenshots/placed/10-transcript-chart.jpg",
-      "/screenshots/placed/11-transcript-answers.jpg",
-      "/screenshots/placed/12-resume.jpg",
-      "/screenshots/placed/13-resume-2.jpg",
-      "/screenshots/placed/14-resume-3.jpg",
-      "/screenshots/placed/15-amazon.jpg",
-      "/screenshots/placed/16-amazon-insight.jpg",
-      "/screenshots/placed/18-meta.jpg",
-      "/screenshots/placed/19-companies.jpg",
-    ],
   },
 ];
 
@@ -166,6 +145,14 @@ export const prPills: Record<string, { name?: string; logo?: string }> = {
   "onevcat/Kingfisher": { logo: "/logos/kingfisher.png" },
   "vorssaint/vorssaint-utils": { logo: "/logos/vorssaint-utils.png" },
   "mozilla-mobile": { logo: "/logos/firefox.png" },
+};
+
+/**
+ * PRs that landed on main by the maintainer's hand, so GitHub shows them as
+ * closed. They still count, keyed like prPills.
+ */
+export const prLandedByHand: Record<string, number> = {
+  "driceroland/Search": 2,
 };
 
 export const giscus = {

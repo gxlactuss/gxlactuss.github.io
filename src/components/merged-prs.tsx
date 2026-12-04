@@ -2,7 +2,7 @@
 
 import { m, type Variants } from "motion/react";
 import { useState } from "react";
-import { prPills } from "@/lib/config";
+import { prLandedByHand, prPills } from "@/lib/config";
 import type { Contribution } from "@/lib/github";
 import { revealItem } from "./section";
 
@@ -30,6 +30,7 @@ export function MergedOrgs({ prs }: { prs: Contribution[] }) {
     const key = pr.userOwned ? pr.repo : pr.repo.split("/")[0];
     counts.set(key, (counts.get(key) ?? 0) + 1);
   }
+  for (const [key, extra] of Object.entries(prLandedByHand)) counts.set(key, (counts.get(key) ?? 0) + extra);
   const pills = [...counts].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]));
   if (pills.length === 0) return null;
 

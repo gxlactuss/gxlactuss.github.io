@@ -38,18 +38,25 @@ export const headers = {
  */
 export async function getContributions(): Promise<Contribution[]> {
   const query = `type:pr author:${site.github} is:public -user:${site.github}`;
-  const url = `https://api.github.com/search/issues?q=${encodeURIComponent(query)}&sort=created&order=desc&per_page=50`;
+  // The search API returns at most 100 a page, so walk the pages or the
+  // busiest repos get cut off.
+  const items: SearchItem[] = [];
+  for (let page = 1; page <= 10; page++) {
+    const url = `https://api.github.com/search/issues?q=${encodeURIComponent(query)}&sort=created&order=desc&per_page=100&page=${page}`;
+    const res = await fetch(url, { headers, next: { revalidate: 3600 } });
+    // A rate limit or outage shouldn't take down the whole page — the section
+    // renders empty and recovers on the next revalidate.
+    if (!res.ok) {
+      if (page === 1) return [];
+      break;
+    }
+    const data = (await res.json()) as { items?: SearchItem[] };
+    items.push(...(data.items ?? []));
+    if ((data.items?.length ?? 0) < 100) break;
+  }
+  if (items.length === 0) return [];
 
-  const res = await fetch(url, { headers, next: { revalidate: 3600 } });
-
-  // A rate limit or outage shouldn't take down the whole page — the section
-  // renders empty and recovers on the next revalidate.
-  if (!res.ok) return [];
-
-  const data = (await res.json()) as { items?: SearchItem[] };
-  if (!data.items) return [];
-
-  const prs: Contribution[] = data.items.map((item) => ({
+  const prs: Contribution[] = items.map((item) => ({
     id: item.id,
     title: item.title,
     url: item.html_url,
