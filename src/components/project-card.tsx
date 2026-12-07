@@ -35,7 +35,10 @@ export function StatusChip({ status }: { status: Project["status"] }) {
           className="absolute inset-0 rounded-full bg-accent"
           initial={{ opacity: 0 }}
           animate={reduced ? undefined : { scale: [1, 2.6], opacity: [0.7, 0] }}
-          transition={{ duration: 1.6, repeat: Infinity, ease: "easeOut" }}
+          transition={{
+            scale: { duration: 1.6, repeat: Infinity, ease: "easeOut" },
+            opacity: { duration: 1.6, repeat: Infinity, ease: "linear" },
+          }}
         />
         <span className="relative size-1.5 rounded-full bg-accent" />
       </span>

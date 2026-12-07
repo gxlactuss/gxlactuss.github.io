@@ -134,12 +134,17 @@ export function Hero({
 function LiveDot() {
   return (
     <span className="absolute right-0 bottom-0.5 size-3" aria-hidden>
+      {/* The halo sits under the ping so the pulse reads as coming off the dot. */}
+      <span className="absolute -inset-0.5 rounded-full bg-bg" />
       <m.span
         className="absolute inset-0 rounded-full bg-live motion-reduce:hidden"
         animate={{ scale: [1, 2.4], opacity: [0.6, 0] }}
-        transition={{ duration: 1.8, repeat: Infinity, ease: "easeOut" }}
+        transition={{
+          scale: { duration: 1.8, repeat: Infinity, ease: "easeOut" },
+          opacity: { duration: 1.8, repeat: Infinity, ease: "linear" },
+        }}
       />
-      <span className="absolute inset-0 rounded-full bg-live ring-2 ring-bg" />
+      <span className="absolute inset-0 rounded-full bg-live" />
     </span>
   );
 }
